@@ -6,64 +6,50 @@ authors:
   - "Angel Emilio Gutierrez Lozano (4341)"
   - "Emiliano Betanzos Valtierra (4795)"
 advisor: "Dr. Sergio Valadez Godínez"
-date: "2026-11-10"
-status: "TRL 3 Validated -> READY FOR SEGMENTATION & READY FOR TRANSFORMATION (9.43/10)"
+date: "2026-12-02"
+status: "TRL 6 Pilot Validated (89.33%) & Responsible AI Governance CONDITIONALLY READY (85.10%)"
 tags:
   - executive-summary
   - pitch
   - terra-fire
-  - trl-3
+  - trl-6
+  - responsible-ai
+  - explainable-ai
   - digital-transformation
-  - pattern-discovery
 ---
 
 # 📄 Resumen Ejecutivo: Proyecto TERRA-FIRE
 
-> [!abstract] Declaración de Propósito
-> **TERRA-FIRE** es un ecosistema socio-técnico de pronóstico hiperlocal de incendios forestales (10–20 m) y cartografía táctica 100% offline, concebido para empoderar a ejidatarios, brigadistas comunitarios, CONAFOR y Protección Civil mediante alertas microclimáticas explicables generadas **48 a 72 horas antes de la ignición**.
+> [!abstract] Declaración de Propósito y Estado Final (Diciembre 2026)
+> **TERRA-FIRE** es una plataforma socio-técnica contenerizada de inteligencia predictiva contra incendios forestales y cartografía táctica geoespacial diseñada para empoderar a **despachadores de CONAFOR / Protección Civil**, **brigadas comunitarias** y **productores rurales (*ejidatarios*)** mediante alertas microclimáticas explicables generadas **48 a 72 horas antes de la ignición**. Al cierre del cuatrimestre Sep–Dic 2026, TERRA-FIRE alcanzó madurez **TRL 6 Demostrado (`89.33%`)** y completó su **Evaluación de Gobernanza de IA Responsable (`G_score = 85.10%`)**, obteniendo el dictamen formal **`CONDITIONALLY READY`** para despliegue operacional estatal (TRL 7).
 
 ---
 
-## 1. Diagnóstico Crítico y Evidencia Empírica en México (`matrix_v1.parquet`)
+## 1. Evidencia Empírica y Evolución del Motor Inteligente (`N = 18,275`)
 
-A través del análisis programático de **$N = 18,275$ observaciones diarias vóxel-tiempo** (25 nodos regionales en Aguascalientes y la Reserva Biológica Sierra Fría durante 2023–2024), el proyecto **TERRA-FIRE** demostró estadísticamente las fallas del paradigma reactivo tradicional:
-
-1. **Detección Tardía (3 a 12 Horas Post-Ignición):** Las plataformas oficiales (SPPIF de CONAFOR a resolución de $\ge 10\text{ km}$ y satélites térmicos NASA FIRMS VIIRS/MODIS) alertan cuando el fuego ya escapó hacia cañadas escarpadas.
-2. **Gatillo Antrópico Agrícola Probado ($p < 10^{-30}$):** Las ventanas de ignición ocurren a una distancia mediana de **$420.0\text{ m}$** de bordes agrícolas ($\Delta = -60.53\%$ frente a $1,200.0\text{ m}$ en condiciones base) y **$150.0\text{ m}$** de caminos rurales ($\Delta = -62.32\%$). El **63.58% de todos los incendios** ($557 / 876$) inician en **Pastizal Inducido** por escapes de *roza y quema*.
-3. **Pre-Acondicionamiento Termodinámico y Desecación:** Previo a la ignición, el Déficit de Presión de Vapor ($VPD_{max}$) se incrementa **+16.38%** (superando el umbral crítico de $2.0\text{ kPa}$), la humedad relativa mínima cae a una mediana de **18.0%** y el índice de humedad foliar ($NDMI$) se desploma **-42.50%**.
-4. **Convergencia Piro-Antropogénica en el Cuadrante IV de PCA ($28.1\times$ Riesgo):** Al comprimir las 12 variables de alto y mediano impacto en **3 Componentes Principales ortogonales (`PC1`, `PC2`, `PC3`)** que retienen el **87.87% de la varianza total**, el **Cuadrante IV ($\text{PC1} > 0 \land \text{PC2} \le 0$: Interfaz Agrícola Seca)** concentra el **68.61% de todos los incendios forestales** ($601 / 876$) con una tasa de ignición de **11.54%** (y **23.34%** en el Ápice Extremo).
-5. **Brecha de Conectividad de Última Milla:** Más del **85% de los corredores montañosos carecen de cobertura 4G/5G**, inutilizando las aplicaciones web convencionales en el frente de combate.
-
----
-
-## 2. La Propuesta de Valor y Transformación Digital de TERRA-FIRE
-
-```text
-Copernicus Sentinel-2 (Reflectancia 10–20m) + Sentinel-1 SAR (Todo Clima)
-                                + 
-ECMWF ERA5-Land (VPD Downscaled Adiabáticamente a -0.0065 °C/m)
-                                + 
-Motor Predictivo XGBoost + Cédulas Explicables TreeSHAP (< 5 ms)
-                                + 
-PWA Táctica Offline (Teselas Vectoriales Tippecanoe .pbf < 12 MB)
-                                +
-Gobernanza Socio-Técnica (Protocolo SOP-72H + Carta Ejidal No Punitiva)
-                                = 
-PREVENCIÓN HIPERLOCAL 48–72H PRE-IGNICIÓN A COSTE CERO DE SENSORES (ZERO-CAPEX)
-```
-
-### Pilares del Blueprint de Transformación Digital (Actividad 4 — Tecnologías Disruptivas):
-- **Semáforo Visual de Quema Segura (NOM-015) y Carta No Punitiva:** Interfaz de 3 colores (Verde / Amarillo / Rojo) respaldada por acuerdos de *Asamblea Ejidal* que garantizan **cero multas**, logrando que el campesino difiera quemas voluntariamente cuando $VPD > 2.0\text{ kPa}$.
-- **Protocolo de Despacho Preventivo (`SOP-72H`):** Boletín automatizado a las 06:00 AM con **Cédulas de Riesgo Local TreeSHAP** que permite a CONAFOR y Protección Civil pre-posicionar brigadas y pipas 48 horas antes en bordes del Cuadrante IV.
-- **Red de *"Promotores Digitales Forestales"* y Kioscos Wi-Fi:** Jóvenes locales acreditados y puntos de sincronización comunitaria que actualizan el mapa offline en `< 15 segundos`.
-- **Cero Inversión en Hardware (Zero-CapEx):** Operación estatal completa en la nube por `< $15 USD/mes`, proyectando una **reducción de 30%–50% en escapes agrícolas** y un **ahorro de 25%–40% en horas de vuelo de helicópteros**.
+Sobre la matriz espaciotemporal validada `terra_fire_spatiotemporal_matrix_v1.parquet` (`25` nodos de Aguascalientes y Sierra Fría $\times$ `731` días de 2023–2024, `0%` valores nulos, `876` igniciones / `4.79%`):
+1. **Gatillo Antrópico Agrícola y Cuadrante IV PCA:** Las igniciones ocurren a mediana de **$420.0\text{ m}$** de parcelas agrícolas ($\Delta = -60.53\%, p < 10^{-30}$) y el **`63.58%`** inicia en *Pastizal Inducido*. En el espacio ortogonal 3D PCA (`87.87%` varianza, $\text{VIF}=1.00$), el **Cuadrante IV** concentra el **`68.61%`** de todos los incendios ($28.1\times$ amplificación).
+2. **Segmentación en 4 Regímenes Piro-Climáticos (`K-Means K*=4`):** Los Clústeres **C2 (*Ola de Calor Primaveral*, `8.26%` riesgo)** y **C0 (*Valle Agrícola con Biomasa Invernal Curada*, `5.86%` riesgo)** concentran el **`83.22%`** de los incendios, frente al **`0.66%`** del **C1 (*Santuario Sierra Fría*)** y **`2.69%`** del **C3 (*Valle Monzón*)**.
+3. **Modelado Predictivo, Deep Learning y XAI:**
+   - **Supervisado (Act. 7):** `MLPClassifier (64×32, 12D, 147 KB)` logra **$\text{ROC-AUC} = 0.9049$**, complementado por `SVC (RBF)` ($\text{Brier} = 0.0415$, Recall de tamizaje `79.43%`).
+   - **Deep Learning (Act. 9):** **`TemporalWildfire1DCNN`** (ventana causal 7 días $\times$ 12D, **`97.1 KB`**, `16.17 ms` CPU) alcanza **$\text{ROC-AUC} = 0.9296$**, **$\text{PR-AUC} = 0.3495$ (`+23.1%`)** y **`77.71%` Recall** (**`DEEP LEARNING RECOMMENDED`**).
+   - **Explicabilidad (Act. 10):** `KernelSHAP` ($\varepsilon_{\text{add}} \le 2.16 \times 10^{-15}$) + `LIME` ($\rho = 0.9091$) validan la consistencia física e instituyen dos salvaguardas: **efecto espacial agrupado (`dist_agri + dist_roads`)** y **alerta invernal del Clúster 0 (`NDMI < 0`, $\hat{p} \ge 0.35$)**.
 
 ---
 
-## 3. Estado Actual de Madurez y Dictámenes Oficiales (Noviembre 2026)
+## 2. Prototipo TRL 5–6 con Mapa de Calor Táctico de Aguascalientes
 
-> [!tip] Veredictos Formales Alcanzados
-> 1. **Ciencia de Datos (Actividades 3, 4, 5 y 6 Completadas):** Estatus **`READY FOR SEGMENTATION`** (TRL 3 Validado; Feature Store Parquet 100% íntegro, 12 regresiones OLS validadas y espacio latente 3D `['PC1', 'PC2', 'PC3']` listo para clustering no supervisado).
-> 2. **Tecnologías Disruptivas (Actividad 4 Completada):** Estatus **`READY FOR TRANSFORMATION`** (**Puntaje compuesto: 9.43 / 10.0**), con estrategia de adopción de stakeholders, plan de gestión del cambio **Prosci ADKAR + Kotter** y hoja de ruta de implementación en 5 etapas (12 meses).
+La arquitectura **Docker Compose de 5 contenedores** (`frontend:8501`, `backend:8000`, `prediction:8001`, `explainability:8002`, `database:5432`) monta los modelos en modo solo lectura (`:ro`) y fue validada en piloto (Actividad 6):
+- **Rendimiento Operativo (`79` transacciones reales en 25 nodos):** **`100.0%` HTTP 200**, latencia media **`30.70 ms`**, interpolación **IDW de 509 puntos** en `2.52–3.56 ms`, `25/25` especificidad en control negativo de Monzón y `79/79` commits ACID en PostgreSQL 16 (`risk_assessments`, `xai_audit_logs`).
+- **Usabilidad y Adopción ($N = 12$ actores de campo):** **SUS $= 80.42 \pm 10.05$** ($\alpha = 0.9068$), **TCR $= 93.33\%$** (`56/60`), **Utilidad Percibida $= 4.52/5.0$**, **Claridad XAI $= 4.43/5.0$**, **Intención de Adopción $= 4.36/5.0$** y **`91.7%` (`11/12`) preferencia por el Mapa de Calor Táctico** frente al formulario técnico heredado.
 
-*Para detalles exhaustivos, consultar:* [[00 - TERRA-FIRE Central Dashboard]] | [[07 - Digital Transformation Blueprint]] | [[Activity 6. Pattern Discovery Challenge]]
+---
+
+## 3. Gobernanza de IA Responsable y Dictamen Final (`CONDITIONALLY READY`)
+
+Alineada con **NIST AI RMF 1.0**, **ISO/IEC 23894:2023**, **ISO/IEC 27001:2022**, **OECD AI**, **UNESCO**, **NOM-015-SEMARNAT/AGRICULTURA-2023**, **LGDFS** y **LFPDPPP/LGPDPPSO**:
+- **Hallazgos Clave:** Cero PII en telemetría satelital; arquitectura de dos niveles eleva Recall en C2 a `83.33%` y en C0 a `80.30%` (`13` rescates de salvaguarda); deriva climática 2023$\to$2024 detectada vía PSI (`soil_moist_mean = 0.498`); reducción media del riesgo del **`80.3%`** (`17.30` $\to$ `3.40` en `R01`–`R10`); y huella Green AI sin GPU (`<$15 USD/mes`).
+- **Puntaje Ponderado de Madurez de IA Responsable:** **$G_{\text{score}} = 85.10\%$** (Ética `88.0%`, Gobernanza `87.5%`, Cumplimiento `86.0%`, **Seguridad `72.0%`**, Transparencia `93.5%`).
+- **4 Condiciones Previas al Despliegue Estatal (TRL 7):** (1) **TLS 1.3 + OAuth2/JWT RBAC** y gestión de secretos; (2) verificación **SHA-256** al arranque y migración `.pkl` $\to$ **ONNX/`skops`**; (3) demonio mensual **PSI/Brier** + **Kill-Switch** con retorno a reglas SPPIF/Tetens; y (4) **MBTiles/PWA offline** para Sierra Fría + **Modo Productor Rural anónimo / WhatsApp NOM-015** para cerrar la brecha rural de `20.62` puntos SUS.
+
+*Consultar mapa maestro:* [[00 - TERRA-FIRE Central Dashboard]] | [[Activity 6. Pilot Validation Challenge]] | [[Activity 5. Responsible AI Governance Challenge]]

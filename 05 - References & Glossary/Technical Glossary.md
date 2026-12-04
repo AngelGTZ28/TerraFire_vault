@@ -52,3 +52,25 @@ tags:
 - **VIF (Variance Inflation Factor):** Factor de Inflación de la Varianza ($\text{VIF}_j = \frac{1}{1 - R_j^2}$), utilizado para diagnosticar y eliminar multicolinealidad severa ($\text{VIF} > 10$).
 - **VPD (Vapor Pressure Deficit):** Déficit de Presión de Vapor (ecuación de Tetens, en $\text{kPa}$). Principal indicador termodinámico de succión evaporativa atmosférica y secado del combustible.
 - **XGBoost:** *eXtreme Gradient Boosting*. Algoritmo de ensamble supervisado basado en árboles de decisión optimizados por gradiente.
+
+---
+
+## Términos Incorporados en Fases de Deep Learning, XAI, Prototipo TRL 5–6 e IA Responsable
+
+- **1D-CNN (`TemporalWildfire1DCNN`):** Red Neuronal Convolucional unidimensional que procesa ventanas temporales causales de 7 días $\times$ 12 variables físicas para capturar tendencias de desecación acumulada (`97.1 KB`, $\text{ROC-AUC} = 0.9296$ en la Actividad 9).
+- **Equal Opportunity Difference (EOD — Diferencia de Igualdad de Oportunidad):** Métrica cuantitativa de equidad algorítmica definida como $\text{EOD} = \max_{a,b} |\text{TPR}_a - \text{TPR}_b|$, empleada en TERRA-FIRE para auditar paridad de sensibilidad (Recall) entre los 4 regímenes ecológicos de Aguascalientes.
+- **False Positive Rate Disparity ($\Delta\text{FPR}$):** Diferencia máxima de tasas de falsos positivos entre subgrupos territoriales ($\Delta\text{FPR} = \max_{a,b} |\text{FPR}_a - \text{FPR}_b|$), utilizada para prevenir fatiga de alertas o sesgo punitivo sobre valles agrícolas.
+- **Human-in-the-Loop (HITL) / Human-on-the-Loop (HOTL):** Esquemas de supervisión humana en sistemas de IA. En TERRA-FIRE, los despachadores de CONAFOR ejercen autoridad HITL obligatoria para aprobar o anular alertas `STAGE 2`, mientras los líderes de brigada actúan en rol HOTL de verificación en campo.
+- **IDW (Inverse Distance Weighting):** Método determinístico de interpolación espacial ponderada por el inverso de la distancia, empleado en el Mapa de Calor Táctico de Aguascalientes para generar superficies continuas de riesgo sobre `509` puntos interiores en `2.5–3.6 ms`.
+- **ISO/IEC 23894:2023:** Estándar internacional de gestión de riesgos específicos de Inteligencia Artificial (identificación, valoración $R = L \times I$, tratamiento y monitoreo continuo), aplicado al registro `governance/risk_register.md`.
+- **ISO/IEC 27001:2022:** Estándar internacional de Sistemas de Gestión de Seguridad de la Información (control de acceso RBAC, criptografía TLS 1.3, configuración segura y bitácoras de auditoría).
+- **K-Means ($K^* = 4$):** Algoritmo de agrupamiento no supervisado aplicado en el subespacio ortogonal 3D PCA para descubrir los 4 regímenes piro-climáticos de Aguascalientes (Clústeres 0–3, Silhouette $= 0.3039$).
+- **Kill-Switch (Interruptor de Emergencia de IA):** Protocolo de degradación segura que suspende automáticamente las alertas predictivas de IA ante deriva severa ($\text{PSI} \ge 0.25$) o fallo de integridad SHA-256, retornando la interfaz a reglas determinísticas **CONAFOR SPPIF + VPD Tetens**.
+- **LFPDPPP / LGPDPPSO:** Leyes mexicanas de protección de datos personales en posesión de particulares (`2010`) y de sujetos obligados del sector público (`2017`), que rigen la minimización de datos, avisos de privacidad y derechos ARCO.
+- **LGDFS:** *Ley General de Desarrollo Forestal Sustentable*, marco legal mexicano que regula el Manejo Integral del Fuego y las competencias de CONAFOR y brigadas comunitarias.
+- **LIME (Local Interpretable Model-agnostic Explanations):** Técnica de IA explicable post-hoc que ajusta modelos lineales locales mediante perturbaciones alrededor de una instancia individual para explicar predicciones puntuales (`LimeTabularExplainer`, consistencia global con SHAP $\rho = 0.9091$).
+- **NIST AI RMF 1.0:** Marco de Gestión de Riesgos de Inteligencia Artificial del Instituto Nacional de Estándares y Tecnología de EE. UU. (`2023`), estructurado en cuatro funciones: *Govern*, *Map*, *Measure* y *Manage*.
+- **Population Stability Index (PSI):** Estadístico de deriva de distribución definido como $\text{PSI} = \sum_{i} (P_i - Q_i)\ln(P_i / Q_i)$. Valores $<0.10$ indican estabilidad; $0.10\text{–}0.25$ cambio moderado; y $\ge 0.25$ deriva significativa que exige recalibración.
+- **PyDeck (Deck.gl):** Librería de visualización geoespacial acelerada por WebGL integrada en Streamlit (`frontend/app.py`) para renderizar el Mapa de Calor Táctico de Aguascalientes.
+- **SUS (System Usability Scale):** Escala psicométrica estandarizada de 10 reactivos (Brooke, 1996) en rango $0\text{–}100$ (referencia industrial $= 68.0$). TERRA-FIRE alcanzó **SUS $= 80.42 \pm 10.05$** ($\alpha = 0.9068$) en su piloto TRL 6.
+- **TRL 5 / TRL 6:** Niveles de madurez tecnológica correspondientes a *Validación de Componentes/Prototipo en Entorno Relevante* (TRL 5 — Actividad 5: 5 contenedores Docker) y *Demostración de Sistema/Prototipo en Entorno Relevante* (TRL 6 — Actividad 6: piloto de 25 nodos y $N=12$ usuarios).
